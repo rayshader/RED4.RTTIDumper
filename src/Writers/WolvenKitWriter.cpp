@@ -395,12 +395,12 @@ void WolvenKitWriter::Flush()
     m_enumWriter << "}" << std::endl;
 }
 
-void WolvenKitWriter::Write(std::fstream& aFile, RED4ext::CBaseRTTIType* aType)
+void WolvenKitWriter::Write(std::fstream& aFile, RED4ext::rtti::IType* aType)
 {
     auto cname = aType->GetName();
     auto name = GetWolvenType(cname.ToString());
 
-    using ERTTIType = RED4ext::ERTTIType;
+    using ERTTIType = RED4ext::rtti::ERTTIType;
     switch (aType->GetType())
     {
     case ERTTIType::Fundamental:
@@ -570,9 +570,9 @@ std::string WolvenKitWriter::GetWolvenType(const char* aName)
     return aName;
 }
 
-std::string WolvenKitWriter::GetFixedSize(RED4ext::CBaseRTTIType* aType)
+std::string WolvenKitWriter::GetFixedSize(RED4ext::rtti::IType* aType)
 {
-    using ERTTIType = RED4ext::ERTTIType;
+    using ERTTIType = RED4ext::rtti::ERTTIType;
     switch (aType->GetType())
     {
     case ERTTIType::StaticArray:
@@ -592,13 +592,13 @@ std::string WolvenKitWriter::GetFixedSize(RED4ext::CBaseRTTIType* aType)
     }
 }
 
-std::string WolvenKitWriter::GetCSType(RED4ext::CBaseRTTIType* aType)
+std::string WolvenKitWriter::GetCSType(RED4ext::rtti::IType* aType)
 {
     auto cname = aType->GetName();
 
     auto name = GetWolvenType(cname.ToString());
 
-    using ERTTIType = RED4ext::ERTTIType;
+    using ERTTIType = RED4ext::rtti::ERTTIType;
     switch (aType->GetType())
     {
     case ERTTIType::Fundamental:

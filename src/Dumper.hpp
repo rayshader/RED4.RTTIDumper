@@ -7,7 +7,7 @@
 class Dumper
 {
 public:
-    Dumper(RED4ext::PluginHandle aHandle, const RED4ext::Sdk* aSdk);
+    Dumper(RED4ext::v1::PluginHandle aHandle, const RED4ext::v1::Sdk* aSdk);
 
     void Run(std::shared_ptr<IWriter> aWriter);
 
@@ -24,8 +24,8 @@ private:
 
     void OrderFunctions();
 
-    RED4ext::PluginHandle m_handle;
-    const RED4ext::Sdk* m_sdk;
+    RED4ext::v1::PluginHandle m_handle;
+    const RED4ext::v1::Sdk* m_sdk;
 
     Global m_global;
     RED4ext::ScriptBundle m_bundle;

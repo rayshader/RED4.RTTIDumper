@@ -2,7 +2,7 @@
 #include "Dumper.hpp"
 #include <iostream>
 
-Dumper::Dumper(RED4ext::PluginHandle aHandle, const RED4ext::Sdk* aSdk)
+Dumper::Dumper(RED4ext::v1::PluginHandle aHandle, const RED4ext::v1::Sdk* aSdk)
     : m_handle(aHandle),
       m_sdk(aSdk)
 {
@@ -106,7 +106,7 @@ void Dumper::CollectType(RED4ext::CEnum* aEnum)
     enm->name = aEnum->name;
     enm->actualSize = aEnum->actualSize;
 
-    for (uint32_t i = 0; i < aEnum->hashList.size; i++)
+    for (uint32_t i = 0; i < aEnum->hashList.Size(); i++)
     {
         Enum::Enumerator enumerator;
         enumerator.name = aEnum->hashList[i];
@@ -115,7 +115,7 @@ void Dumper::CollectType(RED4ext::CEnum* aEnum)
         enm->enumerators.emplace_back(std::move(enumerator));
     }
 
-    for (uint32_t i = 0; i < aEnum->aliasList.size; i++)
+    for (uint32_t i = 0; i < aEnum->aliasList.Size(); i++)
     {
         Enum::Enumerator enumerator;
         enumerator.name = aEnum->aliasList[i];
@@ -156,7 +156,7 @@ void Dumper::CollectType(RED4ext::CClass* aClass)
     cls->holderSize = aClass->holderSize;
     cls->flags = aClass->flags;
 
-    cls->props.reserve(aClass->props.size);
+    cls->props.reserve(aClass->props.Size());
     for (auto prop : aClass->props)
     {
         cls->props.emplace_back(prop);
@@ -214,11 +214,11 @@ void Dumper::CollectScripts()
         return;
     }
     m_definitions = m_bundle.Collect();
-    m_sdk->logger->InfoF(m_handle, "Found %d definitions with ScriptBundle:", m_definitions.size);
-    m_sdk->logger->InfoF(m_handle, "- %d globals", m_bundle.globals.size);
-    m_sdk->logger->InfoF(m_handle, "- %d enums", m_bundle.enums.size);
-    m_sdk->logger->InfoF(m_handle, "- %d bitfields", m_bundle.bitfields.size);
-    m_sdk->logger->InfoF(m_handle, "- %d classes", m_bundle.classes.size);
+    m_sdk->logger->InfoF(m_handle, "Found %d definitions with ScriptBundle:", m_definitions.Size());
+    m_sdk->logger->InfoF(m_handle, "- %d globals", m_bundle.globals.Size());
+    m_sdk->logger->InfoF(m_handle, "- %d enums", m_bundle.enums.Size());
+    m_sdk->logger->InfoF(m_handle, "- %d bitfields", m_bundle.bitfields.Size());
+    m_sdk->logger->InfoF(m_handle, "- %d classes", m_bundle.classes.Size());
 }
 
 void Dumper::OrderFunctions()

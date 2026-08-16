@@ -10,19 +10,19 @@
 #include "Writers/WolvenKitWriter.hpp"
 #include "Writers/NativeDBJsonWriter.hpp"
 
-RED4ext::PluginHandle gHandle;
-const RED4ext::Sdk* gSdk;
+RED4ext::v1::PluginHandle gHandle;
+const RED4ext::v1::Sdk* gSdk;
 
-RED4EXT_C_EXPORT bool RED4EXT_CALL Main(RED4ext::PluginHandle aHandle, RED4ext::EMainReason aReason,
-                                        const RED4ext::Sdk* aSdk)
+RED4EXT_C_EXPORT bool RED4EXT_CALL Main(RED4ext::v1::PluginHandle aHandle, RED4ext::v1::EMainReason aReason,
+                                        const RED4ext::v1::Sdk* aSdk)
 {
     switch (aReason)
     {
-    case RED4ext::EMainReason::Load:
+    case RED4ext::v1::EMainReason::Load:
     {
         gHandle = aHandle;
         gSdk = aSdk;
-        RED4ext::GameState state;
+        RED4ext::v1::GameState state;
         state.OnEnter = nullptr;
         state.OnUpdate = [](RED4ext::CGameApplication* aApp) {
             // Suspend other threads, if this process will take long (> 120 seconds) watchdog will bitch and close the
@@ -32,9 +32,9 @@ RED4EXT_C_EXPORT bool RED4EXT_CALL Main(RED4ext::PluginHandle aHandle, RED4ext::
             auto dumpsDir = std::filesystem::current_path() / L"dumps";
 
             std::vector<std::shared_ptr<IWriter>> writers;
-            //writers.emplace_back(new TextWriter(dumpsDir));
-            //writers.emplace_back(new JsonWriter(dumpsDir, true));
-            //writers.emplace_back(new WolvenKitWriter(dumpsDir));
+            writers.emplace_back(new TextWriter(dumpsDir));
+            writers.emplace_back(new JsonWriter(dumpsDir, true));
+            writers.emplace_back(new WolvenKitWriter(dumpsDir));
             writers.emplace_back(new NativeDBJsonWriter(dumpsDir));
 
             RED4ext::AddressProvider addrProvider;
@@ -57,7 +57,7 @@ RED4EXT_C_EXPORT bool RED4EXT_CALL Main(RED4ext::PluginHandle aHandle, RED4ext::
 
         break;
     }
-    case RED4ext::EMainReason::Unload:
+    case RED4ext::v1::EMainReason::Unload:
     {
         break;
     }
@@ -66,16 +66,16 @@ RED4EXT_C_EXPORT bool RED4EXT_CALL Main(RED4ext::PluginHandle aHandle, RED4ext::
     return true;
 }
 
-RED4EXT_C_EXPORT void RED4EXT_CALL Query(RED4ext::PluginInfo* aInfo)
+RED4EXT_C_EXPORT void RED4EXT_CALL Query(RED4ext::v1::PluginInfo* aInfo)
 {
     aInfo->name = L"RED4.RTTIDumper";
     aInfo->author = L"WopsS";
-    aInfo->version = RED4EXT_SEMVER(1, 0, 0);
-    aInfo->runtime = RED4EXT_RUNTIME_INDEPENDENT;
-    aInfo->sdk = RED4EXT_SDK_LATEST;
+    aInfo->version = RED4EXT_V1_SEMVER(1, 0, 0);
+    aInfo->runtime = RED4EXT_V1_RUNTIME_VERSION_INDEPENDENT;
+    aInfo->sdk = RED4EXT_V1_SDK_VERSION_1_0_0_COMPAT_0_5_0;
 }
 
 RED4EXT_C_EXPORT uint32_t RED4EXT_CALL Supports()
 {
-    return RED4EXT_API_VERSION_LATEST;
+    return RED4EXT_API_VERSION_1_COMPAT_0;
 }
