@@ -116,14 +116,14 @@ WolvenKitWriter::WolvenKitWriter(const std::filesystem::path& aRootDir)
 void WolvenKitWriter::Write(Global& aGlobal)
 {
     m_enumWriter.open(m_dir / "cp77enums.cs", std::ios::out);
-    m_enumWriter << "using System;" << std::endl;
-    m_enumWriter << "using WolvenKit.RED4.CR2W.Reflection;" << std::endl;
-    m_enumWriter << "// ReSharper disable InconsistentNaming" << std::endl;
-    m_enumWriter << std::endl;
-    m_enumWriter << "namespace WolvenKit.RED4.CR2W.Types" << std::endl;
-    m_enumWriter << "{" << std::endl;
-    m_enumWriter << "\tpublic static partial class Enums" << std::endl;
-    m_enumWriter << "\t{" << std::endl;
+    m_enumWriter << "using System;" << '\n';
+    m_enumWriter << "using WolvenKit.RED4.CR2W.Reflection;" << '\n';
+    m_enumWriter << "// ReSharper disable InconsistentNaming" << '\n';
+    m_enumWriter << '\n';
+    m_enumWriter << "namespace WolvenKit.RED4.CR2W.Types" << '\n';
+    m_enumWriter << "{" << '\n';
+    m_enumWriter << "\tpublic static partial class Enums" << '\n';
+    m_enumWriter << "\t{" << '\n';
 }
 
 void WolvenKitWriter::Write(std::shared_ptr<Class> aClass)
@@ -158,18 +158,18 @@ void WolvenKitWriter::Write(std::shared_ptr<Class> aClass)
 
     std::fstream file(dir / (name + ".cs"), std::ios::out);
 
-    file << "using WolvenKit.RED4.CR2W.Reflection;" << std::endl;
+    file << "using WolvenKit.RED4.CR2W.Reflection;" << '\n';
 
     if (!aClass->props.empty())
     {
-        file << "using FastMember;" << std::endl;
-        file << "using static WolvenKit.RED4.CR2W.Types.Enums;" << std::endl;
+        file << "using FastMember;" << '\n';
+        file << "using static WolvenKit.RED4.CR2W.Types.Enums;" << '\n';
     }
 
-    file << std::endl;
-    file << "namespace WolvenKit.RED4.CR2W.Types" << std::endl;
-    file << "{" << std::endl;
-    file << "\t[REDMeta]" << std::endl;
+    file << '\n';
+    file << "namespace WolvenKit.RED4.CR2W.Types" << '\n';
+    file << "{" << '\n';
+    file << "\t[REDMeta]" << '\n';
 
     file << "\tpublic class " << name << " : ";
     if (aClass->parent)
@@ -182,8 +182,8 @@ void WolvenKitWriter::Write(std::shared_ptr<Class> aClass)
         file << "CVariable";
     }
 
-    file << std::endl;
-    file << "\t{" << std::endl;
+    file << '\n';
+    file << "\t{" << '\n';
 
     auto ordinal = GetOrdinalStart(aClass);
     if (name == "worldInstancedDestructibleMeshNode")
@@ -202,10 +202,10 @@ void WolvenKitWriter::Write(std::shared_ptr<Class> aClass)
             name += "_" + std::to_string(prop->valueOffset);
         }
 
-        file << "\t\tprivate " << csType << " _" << name << ";" << std::endl;
+        file << "\t\tprivate " << csType << " _" << name << ";" << '\n';
     }
 
-    file << std::endl;
+    file << '\n';
 
     // We want to write them as they are in the RTTI type, not orderd by offset.
     for (auto prop : aClass->props)
@@ -230,10 +230,10 @@ void WolvenKitWriter::Write(std::shared_ptr<Class> aClass)
     m_nextOrdinals.emplace(orgName, ordinal);
 
     file << "\t\tpublic " << name
-         << "(IRed4EngineFile cr2w, CVariable parent, string name) : base(cr2w, parent, name) { }" << std::endl;
+         << "(IRed4EngineFile cr2w, CVariable parent, string name) : base(cr2w, parent, name) { }" << '\n';
 
-    file << "\t}" << std::endl;
-    file << "}" << std::endl;
+    file << "\t}" << '\n';
+    file << "}" << '\n';
 
     m_isWritten.emplace(orgName);
 }
@@ -253,9 +253,9 @@ void WolvenKitWriter::Write(std::shared_ptr<Enum> aEnum)
     }
     }
 
-    m_enumWriter << std::endl;
+    m_enumWriter << '\n';
 
-    m_enumWriter << "\t\t{" << std::endl;
+    m_enumWriter << "\t\t{" << '\n';
 
     std::unordered_set<std::string> m_valNames;
 
@@ -326,18 +326,18 @@ void WolvenKitWriter::Write(std::shared_ptr<Enum> aEnum)
             m_enumWriter << ",";
         }
 
-        m_enumWriter << std::endl;
+        m_enumWriter << '\n';
     }
 
-    m_enumWriter << "\t\t}" << std::endl;
-    m_enumWriter << std::endl;
+    m_enumWriter << "\t\t}" << '\n';
+    m_enumWriter << '\n';
 }
 
 void WolvenKitWriter::Write(std::shared_ptr<BitField> aBit)
 {
     std::string name = aBit->name.ToString();
 
-    m_enumWriter << "\t\t[Flags]" << std::endl;
+    m_enumWriter << "\t\t[Flags]" << '\n';
     m_enumWriter << "\t\tpublic enum " << name;
 
     switch (aBit->actualSize)
@@ -349,9 +349,9 @@ void WolvenKitWriter::Write(std::shared_ptr<BitField> aBit)
     }
     }
 
-    m_enumWriter << std::endl;
+    m_enumWriter << '\n';
 
-    m_enumWriter << "\t\t{" << std::endl;
+    m_enumWriter << "\t\t{" << '\n';
 
     auto validBits = aBit->validBits;
     auto counter = 0;
@@ -379,20 +379,20 @@ void WolvenKitWriter::Write(std::shared_ptr<BitField> aBit)
                 m_enumWriter << ",";
             }
 
-            m_enumWriter << std::endl;
+            m_enumWriter << '\n';
         }
 
         counter++;
     }
 
-    m_enumWriter << "\t\t}" << std::endl;
-    m_enumWriter << std::endl;
+    m_enumWriter << "\t\t}" << '\n';
+    m_enumWriter << '\n';
 }
 
 void WolvenKitWriter::Flush()
 {
-    m_enumWriter << "\t}" << std::endl;
-    m_enumWriter << "}" << std::endl;
+    m_enumWriter << "\t}" << '\n';
+    m_enumWriter << "}" << '\n';
 }
 
 void WolvenKitWriter::Write(std::fstream& aFile, RED4ext::rtti::IType* aType)
@@ -512,8 +512,8 @@ void WolvenKitWriter::Write(std::fstream& aFile, RED4ext::CProperty* aProperty, 
 {
     std::string orgName = aProperty->name.ToString();
 
-    aFile << "\t\t[Ordinal(" << aOrdinal << ")] " << std::endl;
-    aFile << "\t\t[RED(\"" << orgName << "\"" << GetFixedSize(aProperty->type) << ")] " << std::endl;
+    aFile << "\t\t[Ordinal(" << aOrdinal << ")] " << '\n';
+    aFile << "\t\t[RED(\"" << orgName << "\"" << GetFixedSize(aProperty->type) << ")] " << '\n';
 
     auto csType = GetCSType(aProperty->type);
 
@@ -551,12 +551,12 @@ void WolvenKitWriter::Write(std::fstream& aFile, RED4ext::CProperty* aProperty, 
 
     auto typeName = aProperty->type->GetName();
 
-    aFile << std::endl;
-    aFile << "\t\t{" << std::endl;
-    aFile << "\t\t\tget => GetProperty(ref " << privateName << ");" << std::endl;
-    aFile << "\t\t\tset => SetProperty(ref " << privateName << ", value);" << std::endl;
-    aFile << "\t\t}" << std::endl;
-    aFile << std::endl;
+    aFile << '\n';
+    aFile << "\t\t{" << '\n';
+    aFile << "\t\t\tget => GetProperty(ref " << privateName << ");" << '\n';
+    aFile << "\t\t\tset => SetProperty(ref " << privateName << ", value);" << '\n';
+    aFile << "\t\t}" << '\n';
+    aFile << '\n';
 }
 
 std::string WolvenKitWriter::GetWolvenType(const char* aName)

@@ -234,7 +234,7 @@ void NativeDBJsonWriter::Write(std::shared_ptr<Enum> aEnum)
         {
             if (member.value == -1)
             {
-                std::cout << aEnum->name.ToString() << std::endl;
+                std::cout << aEnum->name.ToString() << '\n';
             }
             mbrValue = member.value;
             break;
@@ -298,10 +298,10 @@ void NativeDBJsonWriter::Flush()
     std::fstream enums_file(m_dir / L"enums.json", std::ios::out);
     std::fstream bitfields_file(m_dir / L"bitfields.json", std::ios::out);
 
-    globals_file << m_globals << std::endl;
-    classes_file << m_classes << std::endl;
-    enums_file << m_enums << std::endl;
-    bitfields_file << m_bitfields << std::endl;
+    globals_file << m_globals << '\n';
+    classes_file << m_classes << '\n';
+    enums_file << m_enums << '\n';
+    bitfields_file << m_bitfields << '\n';
 }
 
 nlohmann::ordered_json NativeDBJsonWriter::ProcessType(RED4ext::CProperty* aProperty, bool isArgument, RED4ext::ScriptParameter* aScriptProperty) const

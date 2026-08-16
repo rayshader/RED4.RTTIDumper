@@ -25,7 +25,7 @@ void TextWriter::Write(Global& aGlobal)
 
             if (previous->flags.isStatic != func->flags.isStatic || previous->flags.isNative != func->flags.isNative)
             {
-                file << std::endl;
+                file << '\n';
             }
         }
 
@@ -33,7 +33,7 @@ void TextWriter::Write(Global& aGlobal)
 
         if (i != aGlobal.funcs.size() - 1)
         {
-            file << std::endl;
+            file << '\n';
         }
     }
 }
@@ -63,8 +63,8 @@ void TextWriter::Write(std::shared_ptr<Enum> aEnum)
     std::string name = aEnum->name.ToString();
     std::fstream file(dir / (name + ".txt"), std::ios::out);
 
-    file << "enum " << name << std::endl;
-    file << "{" << std::endl;
+    file << "enum " << name << '\n';
+    file << "{" << '\n';
 
     for (size_t i = 0; i < aEnum->enumerators.size(); i++)
     {
@@ -101,7 +101,7 @@ void TextWriter::Write(std::shared_ptr<Enum> aEnum)
             file << ",";
         }
 
-        file << std::endl;
+        file << '\n';
     }
 
     file << "}";
@@ -118,8 +118,8 @@ void TextWriter::Write(std::shared_ptr<BitField> aBit)
     std::string name = aBit->name.ToString();
     std::fstream file(dir / (name + ".txt"), std::ios::out);
 
-    file << "bitfield " << name << std::endl;
-    file << "{" << std::endl;
+    file << "bitfield " << name << '\n';
+    file << "{" << '\n';
 
     auto validBits = aBit->validBits;
     auto counter = 0;
@@ -137,7 +137,7 @@ void TextWriter::Write(std::shared_ptr<BitField> aBit)
                 file << ",";
             }
 
-            file << std::endl;
+            file << '\n';
         }
 
         counter++;
@@ -190,8 +190,8 @@ void TextWriter::Write(std::fstream& aFile, std::shared_ptr<Class> aClass)
         aFile << " extends " << aClass->parent->name.ToString();
     }
 
-    aFile << std::endl;
-    aFile << "{" << std::endl;
+    aFile << '\n';
+    aFile << "{" << '\n';
 
     for (auto prop : aClass->props)
     {
@@ -212,13 +212,13 @@ void TextWriter::Write(std::fstream& aFile, std::shared_ptr<Class> aClass)
 
         aFile << "var ";
         Write(aFile, prop);
-        aFile << ";" << std::endl;
+        aFile << ";" << '\n';
         // aFile << "; // " << std::hex << std::showbase << prop->valueOffset << std::endl;
     }
 
     if (!aClass->props.empty() && !aClass->funcs.empty())
     {
-        aFile << std::endl;
+        aFile << '\n';
     }
 
     for (size_t i = 0; i < aClass->funcs.size(); i++)
@@ -233,21 +233,21 @@ void TextWriter::Write(std::fstream& aFile, std::shared_ptr<Class> aClass)
             if (previous->flags.isStatic != func->flags.isStatic || previous->flags.isEvent != func->flags.isEvent ||
                 previous->flags.isNative != func->flags.isNative)
             {
-                aFile << std::endl;
+                aFile << '\n';
             }
         }
 
         aFile << "\t";
         Write(aFile, func);
-        aFile << std::endl;
+        aFile << '\n';
     }
 
     aFile << "}";
 
     if (aClass->parent)
     {
-        aFile << std::endl;
-        aFile << std::endl;
+        aFile << '\n';
+        aFile << '\n';
 
         Write(aFile, aClass->parent);
     }

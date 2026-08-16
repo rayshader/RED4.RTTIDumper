@@ -34,7 +34,7 @@ void JsonWriter::Write(Global& aGlobal)
         file << std::setw(2);
     }
 
-    file << obj << std::endl;
+    file << obj << '\n';
 }
 
 void JsonWriter::Write(std::shared_ptr<Class> aClass)
@@ -94,7 +94,7 @@ void JsonWriter::Write(std::shared_ptr<Class> aClass)
         file << std::setw(2);
     }
 
-    file << obj << std::endl;
+    file << obj << '\n';
 }
 #include <iostream>
 void JsonWriter::Write(std::shared_ptr<Enum> aEnum)
@@ -142,7 +142,7 @@ void JsonWriter::Write(std::shared_ptr<Enum> aEnum)
         {
             if (member.value == -1)
             {
-                std::cout << aEnum->name.ToString() << std::endl;
+                std::cout << aEnum->name.ToString() << '\n';
             }
             mbrObj["value"] = member.value;
             break;
@@ -159,7 +159,7 @@ void JsonWriter::Write(std::shared_ptr<Enum> aEnum)
         file << std::setw(2);
     }
 
-    file << obj << std::endl;
+    file << obj << '\n';
 }
 
 void JsonWriter::Write(std::shared_ptr<BitField> aBit)
@@ -205,7 +205,7 @@ void JsonWriter::Write(std::shared_ptr<BitField> aBit)
         file << std::setw(2);
     }
 
-    file << obj << std::endl;
+    file << obj << '\n';
 }
 
 void JsonWriter::Flush()
