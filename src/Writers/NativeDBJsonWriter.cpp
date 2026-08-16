@@ -64,37 +64,36 @@ NativeDBJsonWriter::NativeDBJsonWriter(const std::filesystem::path& aRootDir)
         std::filesystem::create_directories(m_dir);
     }
 
-    m_primitives["Void"] = PrimitiveDef::Void;
-    m_primitives["Bool"] = PrimitiveDef::Bool;
-    m_primitives["Int8"] = PrimitiveDef::Int8;
-    m_primitives["Uint8"] = PrimitiveDef::Uint8;
-    m_primitives["Int16"] = PrimitiveDef::Int16;
-    m_primitives["Uint16"] = PrimitiveDef::Uint16;
-    m_primitives["Int32"] = PrimitiveDef::Int32;
-    m_primitives["Uint32"] = PrimitiveDef::Uint32;
-    m_primitives["Int64"] = PrimitiveDef::Int64;
-    m_primitives["Uint64"] = PrimitiveDef::Uint64;
-    m_primitives["Float"] = PrimitiveDef::Float;
-    m_primitives["Double"] = PrimitiveDef::Double;
-    m_primitives["String"] = PrimitiveDef::String;
-    m_primitives["LocalizationString"] = PrimitiveDef::LocalizationString;
-    m_primitives["CName"] = PrimitiveDef::CName;
-    m_primitives["TweakDBID"] = PrimitiveDef::TweakDBID;
-    m_primitives["NodeRef"] = PrimitiveDef::NodeRef;
-    m_primitives["DataBuffer"] = PrimitiveDef::DataBuffer;
-    m_primitives["serializationDeferredDataBuffer"] = PrimitiveDef::SerializationDeferredDataBuffer;
-    m_primitives["SharedDataBuffer"] = PrimitiveDef::SharedDataBuffer;
-    m_primitives["CDateTime"] = PrimitiveDef::CDateTime;
-    m_primitives["CGUID"] = PrimitiveDef::CGUID;
-    m_primitives["CRUID"] = PrimitiveDef::CRUID;
-    //m_primitives["CRUIDRef"] = PrimitiveDef::CRUIDRef;
-    m_primitives["EditorObjectID"] = PrimitiveDef::EditorObjectID;
-    //m_primitives["GamedataLocKeyWrapper"] = PrimitiveDef::GamedataLocKeyWrapper;
-    m_primitives["MessageResourcePath"] = PrimitiveDef::MessageResourcePath;
-    //m_primitives["RuntimeEntityRef"] = PrimitiveDef::RuntimeEntityRef;
-    m_primitives["Variant"] = PrimitiveDef::Variant;
+    m_primitives["Void"] = Void;
+    m_primitives["Bool"] = Bool;
+    m_primitives["Int8"] = Int8;
+    m_primitives["Uint8"] = Uint8;
+    m_primitives["Int16"] = Int16;
+    m_primitives["Uint16"] = Uint16;
+    m_primitives["Int32"] = Int32;
+    m_primitives["Uint32"] = Uint32;
+    m_primitives["Int64"] = Int64;
+    m_primitives["Uint64"] = Uint64;
+    m_primitives["Float"] = Float;
+    m_primitives["Double"] = Double;
+    m_primitives["String"] = String;
+    m_primitives["LocalizationString"] = LocalizationString;
+    m_primitives["CName"] = CName;
+    m_primitives["TweakDBID"] = TweakDBID;
+    m_primitives["NodeRef"] = NodeRef;
+    m_primitives["DataBuffer"] = DataBuffer;
+    m_primitives["serializationDeferredDataBuffer"] = SerializationDeferredDataBuffer;
+    m_primitives["SharedDataBuffer"] = SharedDataBuffer;
+    m_primitives["CDateTime"] = CDateTime;
+    m_primitives["CGUID"] = CGUID;
+    m_primitives["CRUID"] = CRUID;
+    // m_primitives["CRUIDRef"] = CRUIDRef;
+    m_primitives["EditorObjectID"] = EditorObjectID;
+    // m_primitives["GamedataLocKeyWrapper"] = GamedataLocKeyWrapper;
+    m_primitives["MessageResourcePath"] = MessageResourcePath;
+    // m_primitives["RuntimeEntityRef"] = RuntimeEntityRef;
+    m_primitives["Variant"] = Variant;
 }
-
 
 void NativeDBJsonWriter::CollectScripts(const RED4ext::ScriptBundle& aBundle)
 {
@@ -103,7 +102,6 @@ void NativeDBJsonWriter::CollectScripts(const RED4ext::ScriptBundle& aBundle)
     m_scriptBitfields = aBundle.bitfields;
     m_scriptClasses = aBundle.classes;
 }
-
 
 void NativeDBJsonWriter::Write(Global& aGlobal)
 {
@@ -141,19 +139,17 @@ void NativeDBJsonWriter::Write(std::shared_ptr<Class> aClass)
     {
         obj[AST_CLASS_PARENT] = parent->name.ToString();
     }
-    ClassFlags flags = ProcessClassFlags(aClass->flags);
 
+    ClassFlags flags = ProcessClassFlags(aClass->flags);
     obj[AST_CLASS_NAME] = aClass->name.ToString();
 
     auto alias = m_rtti->nativeToScript.Get(aClass->name);
-
     if (alias && !m_rtti->types.Get(*alias))
     {
         obj[AST_CLASS_ALIAS_NAME] = alias->ToString();
     }
 
     obj[AST_CLASS_FLAGS] = *reinterpret_cast<uint8_t*>(&flags);
-    //*reinterpret_cast<uint32_t*>(&aClass->flags);
 
     if (isStruct)
     {
@@ -161,28 +157,23 @@ void NativeDBJsonWriter::Write(std::shared_ptr<Class> aClass)
     }
 
     nlohmann::ordered_json props;
-
     for (auto& prop : aClass->props)
     {
-        //auto scriptProp = FindScriptProperty(scriptClass, prop->name);
-        auto obj = ProcessType(prop); // , scriptProp);
-        props.emplace_back(obj);
+        auto jsonProp = ProcessType(prop);
+        props.emplace_back(jsonProp);
     }
-
     if (!props.is_null())
     {
         obj[AST_CLASS_PROPS] = props;
     }
 
     nlohmann::ordered_json funcs;
-
     for (auto& func : aClass->funcs)
     {
         auto scriptFunc = FindScriptFunction(scriptClass, func->shortName);
-        auto obj = ProcessType(func, scriptFunc);
-        funcs.emplace_back(obj);
+        auto jsonFunc = ProcessType(func, scriptFunc);
+        funcs.emplace_back(jsonFunc);
     }
-
     if (!funcs.is_null())
     {
         obj[AST_CLASS_FUNCS] = funcs;
@@ -197,14 +188,12 @@ void NativeDBJsonWriter::Write(std::shared_ptr<Enum> aEnum)
     obj[AST_ENUM_NAME] = aEnum->name.ToString();
 
     auto alias = m_rtti->nativeToScript.Get(aEnum->name);
-
     if (alias && !m_rtti->types.Get(*alias))
     {
         obj[AST_ENUM_ALIAS_NAME] = alias->ToString();
     }
 
     nlohmann::ordered_json members = nlohmann::json::array();
-
     for (size_t i = 0; i < aEnum->enumerators.size(); i++)
     {
         const auto& member = aEnum->enumerators[i];
@@ -216,18 +205,10 @@ void NativeDBJsonWriter::Write(std::shared_ptr<Enum> aEnum)
         {
         case sizeof(int8_t):
         case sizeof(int16_t):
-        {
-            mbrValue = nlohmann::json::number_integer_t(member.value);
-            break;
-        }
         case sizeof(int32_t):
-        {
-            mbrValue = nlohmann::json::number_integer_t(member.value);
-            break;
-        }
         case sizeof(int64_t):
         {
-            mbrValue = nlohmann::json::number_integer_t(member.value);
+            mbrValue = static_cast<nlohmann::json::number_integer_t>(member.value);
             break;
         }
         default:
@@ -257,7 +238,6 @@ void NativeDBJsonWriter::Write(std::shared_ptr<BitField> aBit)
     obj[AST_BITFIELD_NAME] = aBit->name.ToString();
 
     auto alias = m_rtti->nativeToScript.Get(aBit->name);
-
     if (alias && !m_rtti->types.Get(*alias))
     {
         obj[AST_BITFIELD_ALIAS_NAME] = alias->ToString();
@@ -269,14 +249,13 @@ void NativeDBJsonWriter::Write(std::shared_ptr<BitField> aBit)
     auto counter = 0;
     while (validBits != 0)
     {
-        auto bit = validBits & 1;
+        const auto bit = validBits & 1;
         validBits >>= 1;
-
         if (bit == 1)
         {
             nlohmann::ordered_json member;
             const auto& name = aBit->bitNames[counter].ToString();
-            const auto& bit = nlohmann::json::number_integer_t(counter);
+            const auto& bit = static_cast<nlohmann::json::number_integer_t>(counter);
 
             member[name] = bit;
 
@@ -304,7 +283,8 @@ void NativeDBJsonWriter::Flush()
     bitfields_file << m_bitfields << '\n';
 }
 
-nlohmann::ordered_json NativeDBJsonWriter::ProcessType(RED4ext::CProperty* aProperty, bool isArgument, RED4ext::ScriptParameter* aScriptProperty) const
+nlohmann::ordered_json NativeDBJsonWriter::ProcessType(RED4ext::CProperty* aProperty, bool isArgument,
+                                                       RED4ext::ScriptParameter* aScriptProperty) const
 {
     nlohmann::ordered_json obj;
 
@@ -319,14 +299,13 @@ nlohmann::ordered_json NativeDBJsonWriter::ProcessType(RED4ext::CProperty* aProp
     if (isArgument)
     {
         RED4ext::ScriptParameter::Flags scriptFlags{};
-
         if (aScriptProperty != nullptr)
         {
             scriptFlags = aScriptProperty->flags;
         }
+
         ArgumentFlags flags = ProcessArgumentFlags(aProperty->flags, scriptFlags);
         auto flagsValue = *reinterpret_cast<uint8_t*>(&flags);
-
         if (flagsValue != 0)
         {
             obj[AST_PROP_FLAGS] = *reinterpret_cast<uint8_t*>(&flags);
@@ -336,7 +315,6 @@ nlohmann::ordered_json NativeDBJsonWriter::ProcessType(RED4ext::CProperty* aProp
     {
         PropertyFlags flags = ProcessPropertyFlags(aProperty->flags);
         auto flagsValue = *reinterpret_cast<uint8_t*>(&flags);
-
         if (flagsValue != 0)
         {
             obj[AST_PROP_FLAGS] = *reinterpret_cast<uint8_t*>(&flags);
@@ -351,7 +329,8 @@ nlohmann::ordered_json NativeDBJsonWriter::ProcessType(RED4ext::CProperty* aProp
     return obj;
 }
 
-nlohmann::ordered_json NativeDBJsonWriter::ProcessType(RED4ext::CBaseFunction* aFunction, RED4ext::ScriptFunction* aScriptFunction) const
+nlohmann::ordered_json NativeDBJsonWriter::ProcessType(RED4ext::CBaseFunction* aFunction,
+                                                       RED4ext::ScriptFunction* aScriptFunction) const
 {
     nlohmann::ordered_json obj;
     const auto& fullName = aFunction->fullName.ToString();
@@ -369,15 +348,13 @@ nlohmann::ordered_json NativeDBJsonWriter::ProcessType(RED4ext::CBaseFunction* a
     }
 
     FunctionFlags flags = ProcessFunctionFlags(aFunction->flags);
-
     obj[AST_FUNC_FLAGS] = *reinterpret_cast<uint16_t*>(&flags);
 
     nlohmann::ordered_json params;
-
     for (auto& param : aFunction->params)
     {
-        auto obj = ProcessType(param, true, FindScriptParameter(aScriptFunction, param->name));
-        params.emplace_back(obj);
+        auto jsonParam = ProcessType(param, true, FindScriptParameter(aScriptFunction, param->name));
+        params.emplace_back(jsonParam);
     }
 
     if (!params.is_null())
@@ -417,7 +394,7 @@ nlohmann::ordered_json NativeDBJsonWriter::ProcessType(RED4ext::rtti::IType* aTy
     }
     case ERTTIType::Array:
     {
-        obj[AST_TYPE_FLAG] = TemplateDef::array;
+        obj[AST_TYPE_FLAG] = array;
 
         auto arr = static_cast<RED4ext::CRTTIArrayType*>(aType);
 
@@ -426,7 +403,7 @@ nlohmann::ordered_json NativeDBJsonWriter::ProcessType(RED4ext::rtti::IType* aTy
     }
     case ERTTIType::StaticArray:
     {
-        obj[AST_TYPE_FLAG] = TemplateDef::array;
+        obj[AST_TYPE_FLAG] = array;
 
         auto arr = static_cast<RED4ext::CRTTIStaticArrayType*>(aType);
 
@@ -435,7 +412,7 @@ nlohmann::ordered_json NativeDBJsonWriter::ProcessType(RED4ext::rtti::IType* aTy
     }
     case ERTTIType::NativeArray:
     {
-        obj[AST_TYPE_FLAG] = TemplateDef::array;
+        obj[AST_TYPE_FLAG] = array;
 
         auto arr = static_cast<RED4ext::CRTTINativeArrayType*>(aType);
 
@@ -445,7 +422,7 @@ nlohmann::ordered_json NativeDBJsonWriter::ProcessType(RED4ext::rtti::IType* aTy
     }
     case ERTTIType::Handle:
     {
-        obj[AST_TYPE_FLAG] = TemplateDef::ref;
+        obj[AST_TYPE_FLAG] = ref;
 
         auto handle = static_cast<RED4ext::CRTTIHandleType*>(aType);
 
@@ -454,7 +431,7 @@ nlohmann::ordered_json NativeDBJsonWriter::ProcessType(RED4ext::rtti::IType* aTy
     }
     case ERTTIType::WeakHandle:
     {
-        obj[AST_TYPE_FLAG] = TemplateDef::wref;
+        obj[AST_TYPE_FLAG] = wref;
 
         auto whandle = static_cast<RED4ext::CRTTIWeakHandleType*>(aType);
 
@@ -463,7 +440,7 @@ nlohmann::ordered_json NativeDBJsonWriter::ProcessType(RED4ext::rtti::IType* aTy
     }
     case ERTTIType::ResourceReference:
     {
-        obj[AST_TYPE_FLAG] = TemplateDef::res_ref;
+        obj[AST_TYPE_FLAG] = res_ref;
 
         auto rRef = static_cast<RED4ext::CRTTIResourceReferenceType*>(aType);
 
@@ -472,7 +449,7 @@ nlohmann::ordered_json NativeDBJsonWriter::ProcessType(RED4ext::rtti::IType* aTy
     }
     case ERTTIType::ResourceAsyncReference:
     {
-        obj[AST_TYPE_FLAG] = TemplateDef::res_async_ref;
+        obj[AST_TYPE_FLAG] = res_async_ref;
 
         auto raRef = static_cast<RED4ext::CRTTIResourceAsyncReferenceType*>(aType);
 
@@ -481,7 +458,7 @@ nlohmann::ordered_json NativeDBJsonWriter::ProcessType(RED4ext::rtti::IType* aTy
     }
     case ERTTIType::ScriptReference:
     {
-        obj[AST_TYPE_FLAG] = TemplateDef::script_ref;
+        obj[AST_TYPE_FLAG] = script_ref;
 
         auto whandle = static_cast<RED4ext::CRTTIScriptReferenceType*>(aType);
 
@@ -490,7 +467,7 @@ nlohmann::ordered_json NativeDBJsonWriter::ProcessType(RED4ext::rtti::IType* aTy
     }
     case ERTTIType::LegacySingleChannelCurve:
     {
-        obj[AST_TYPE_FLAG] = TemplateDef::curve_data;
+        obj[AST_TYPE_FLAG] = curve_data;
 
         auto curve = static_cast<RED4ext::CRTTILegacySingleChannelCurveType*>(aType);
 
@@ -509,7 +486,7 @@ nlohmann::ordered_json NativeDBJsonWriter::ProcessType(RED4ext::rtti::IType* aTy
 
             if (test.find("multiChannelCurve:") != std::string::npos)
             {
-                obj[AST_TYPE_FLAG] = TemplateDef::multi_channel_curve;
+                obj[AST_TYPE_FLAG] = multi_channel_curve;
 
                 auto curve = static_cast<RED4ext::CRTTIMultiChannelCurveType*>(aType);
 
@@ -528,7 +505,7 @@ nlohmann::ordered_json NativeDBJsonWriter::ProcessType(RED4ext::rtti::IType* aTy
 
 NativeDBJsonWriter::ClassFlags NativeDBJsonWriter::ProcessClassFlags(RED4ext::CClass::Flags aFlags) const
 {
-    NativeDBJsonWriter::ClassFlags flags{};
+    ClassFlags flags{};
 
     flags.isPrivate = aFlags.isPrivate;
     flags.isProtected = aFlags.isProtected;
@@ -541,22 +518,23 @@ NativeDBJsonWriter::ClassFlags NativeDBJsonWriter::ProcessClassFlags(RED4ext::CC
 
 NativeDBJsonWriter::PropertyFlags NativeDBJsonWriter::ProcessPropertyFlags(RED4ext::CProperty::Flags aFlags) const
 {
-    NativeDBJsonWriter::PropertyFlags flags{};
+    PropertyFlags flags{};
 
     flags.isPrivate = aFlags.isPrivate;
     flags.isProtected = aFlags.isProtected;
     flags.isPersistent = aFlags.isPersistent;
     flags.isReplicated = 0; // aFlags.isReplicated;
-    flags.isInline = 0; // aFlags.isInline;
-    flags.isEdit = 0; // aFlags.isEdit;
-    flags.isConst = 0; // aFlags.isConst;
+    flags.isInline = 0;     // aFlags.isInline;
+    flags.isEdit = 0;       // aFlags.isEdit;
+    flags.isConst = 0;      // aFlags.isConst;
     flags.b7 = 0;
     return flags;
 }
 
-NativeDBJsonWriter::ArgumentFlags NativeDBJsonWriter::ProcessArgumentFlags(RED4ext::CProperty::Flags aFlags, RED4ext::ScriptParameter::Flags aScriptFlags) const
+NativeDBJsonWriter::ArgumentFlags NativeDBJsonWriter::ProcessArgumentFlags(
+    RED4ext::CProperty::Flags aFlags, RED4ext::ScriptParameter::Flags aScriptFlags) const
 {
-    NativeDBJsonWriter::ArgumentFlags flags{};
+    ArgumentFlags flags{};
 
     flags.isConst = aScriptFlags.isConst;
     flags.isOut = aFlags.isOut;
@@ -567,7 +545,7 @@ NativeDBJsonWriter::ArgumentFlags NativeDBJsonWriter::ProcessArgumentFlags(RED4e
 
 NativeDBJsonWriter::FunctionFlags NativeDBJsonWriter::ProcessFunctionFlags(RED4ext::CBaseFunction::Flags aFlags) const
 {
-    NativeDBJsonWriter::FunctionFlags flags{};
+    FunctionFlags flags{};
 
     flags.isPrivate = aFlags.isPrivate;
     flags.isProtected = aFlags.isProtected;
@@ -631,12 +609,14 @@ RED4ext::ScriptClass* NativeDBJsonWriter::FindScriptClass(const RED4ext::CName& 
     return nullptr;
 }
 
-RED4ext::ScriptFunction* NativeDBJsonWriter::FindScriptFunction(RED4ext::ScriptClass* aScriptClass, const RED4ext::CName& aName) const
+RED4ext::ScriptFunction* NativeDBJsonWriter::FindScriptFunction(RED4ext::ScriptClass* aScriptClass,
+                                                                const RED4ext::CName& aName) const
 {
     if (aScriptClass == nullptr)
     {
         return nullptr;
     }
+
     for (const auto& scriptFunction : aScriptClass->functions)
     {
         if (scriptFunction->shortName == aName)
@@ -644,15 +624,18 @@ RED4ext::ScriptFunction* NativeDBJsonWriter::FindScriptFunction(RED4ext::ScriptC
             return scriptFunction;
         }
     }
+
     return nullptr;
 }
 
-RED4ext::ScriptParameter* NativeDBJsonWriter::FindScriptParameter(RED4ext::ScriptFunction* aScriptFunction, const RED4ext::CName& aName) const
+RED4ext::ScriptParameter* NativeDBJsonWriter::FindScriptParameter(RED4ext::ScriptFunction* aScriptFunction,
+                                                                  const RED4ext::CName& aName) const
 {
     if (aScriptFunction == nullptr)
     {
         return nullptr;
     }
+
     for (const auto& scriptParam : aScriptFunction->params)
     {
         if (scriptParam->name == aName)
@@ -660,5 +643,6 @@ RED4ext::ScriptParameter* NativeDBJsonWriter::FindScriptParameter(RED4ext::Scrip
             return scriptParam;
         }
     }
+
     return nullptr;
 }
