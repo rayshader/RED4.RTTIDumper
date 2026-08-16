@@ -1,14 +1,14 @@
 #pragma once
 
 #include <cstdint>
+
 #include <RED4ext/CName.hpp>
-#include <RED4ext/DynArray.hpp>
+#include <RED4ext/Containers/DynArray.hpp>
 #include <RED4ext/HashMap.hpp>
-#include <RED4ext/SharedSpinLock.hpp>
 #include <RED4ext/Memory/Allocators.hpp>
 #include <RED4ext/RTTITypes.hpp>
 #include <RED4ext/Scripting/CProperty.hpp>
-#include <RED4ext/Scripting/Functions.hpp>
+#include <RED4ext/SharedSpinLock.hpp>
 
 namespace RED4ext
 {
@@ -238,4 +238,4 @@ struct ScriptBundle
     CRITICAL_SECTION unk138;                             // 138
 };
 RED4EXT_ASSERT_SIZE(ScriptBundle, 0x160);
-}
+} // namespace RED4ext

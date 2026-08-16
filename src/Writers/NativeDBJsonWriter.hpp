@@ -92,7 +92,7 @@ private:
 public:
     NativeDBJsonWriter(const std::filesystem::path& aRootDir);
     ~NativeDBJsonWriter() = default;
-    
+
     void CollectScripts(const RED4ext::ScriptBundle& aBundle);
 
     void Write(Global& aGlobal);
@@ -104,7 +104,7 @@ public:
 private:
     nlohmann::ordered_json ProcessType(RED4ext::CProperty* aProperty, bool isArgument = false, RED4ext::ScriptParameter* aScriptProperty = nullptr) const;
     nlohmann::ordered_json ProcessType(RED4ext::CBaseFunction* aFunction, RED4ext::ScriptFunction* aScriptFunction = nullptr) const;
-    nlohmann::ordered_json ProcessType(RED4ext::CBaseRTTIType* aType) const;
+    nlohmann::ordered_json ProcessType(RED4ext::rtti::IType* aType) const;
 
     ClassFlags ProcessClassFlags(RED4ext::CClass::Flags aFlags) const;
     PropertyFlags ProcessPropertyFlags(RED4ext::CProperty::Flags aFlags) const;
@@ -127,7 +127,7 @@ private:
     nlohmann::ordered_json m_bitfields;
 
     RED4ext::CRTTISystem* m_rtti;
-    
+
     RED4ext::DynArray<RED4ext::ScriptFunction*> m_scriptGlobals;
     RED4ext::DynArray<RED4ext::ScriptEnum*> m_scriptEnums;
     RED4ext::DynArray<RED4ext::ScriptBitfield*> m_scriptBitfields;
