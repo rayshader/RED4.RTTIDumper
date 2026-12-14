@@ -23,17 +23,15 @@ RED4ext::CScriptedDataEnvironment::~CScriptedDataEnvironment()
 
 bool RED4ext::CScriptedDataEnvironment::Load(const CString& aPath)
 {
-    auto file = CFileManager::Get()->CreateFileReader(aPath, 1);
-    if (file)
-    {
-        using func_t = bool (*)(CScriptedDataEnvironment*, uint64_t);
-        static UniversalRelocFunc<func_t> func(CScriptedDataEnvironment_Load);
-        return func(this, file.ptr);
-    }
-    else
+    const auto file = CFileManager::Get()->CreateFileReader(aPath, 1);
+    if (!file)
     {
         return false;
     }
+
+    using func_t = bool (*)(CScriptedDataEnvironment*, uint64_t);
+    static UniversalRelocFunc<func_t> func(CScriptedDataEnvironment_Load);
+    return func(this, file.ptr);
 }
 
 RED4ext::DynArray<RED4ext::ScriptDefinition*> RED4ext::CScriptedDataEnvironment::Collect(bool aDeep) const

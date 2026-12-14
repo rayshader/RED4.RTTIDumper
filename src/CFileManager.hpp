@@ -8,7 +8,7 @@ namespace RED4ext
 {
 struct IFile
 {
-    ~IFile();
+    ~IFile() = default; // FIXME: memory leaks
 
     operator bool() const noexcept
     {
@@ -25,18 +25,13 @@ struct CFileManager
 
     static CFileManager* Get();
 };
-}
+} // namespace RED4ext
 
 namespace Raw::FileSystem
 {
 constexpr uint32_t FileSystem_Instance = 3788966949;
-constexpr uint32_t FileSystem_Close = 633872857;
 
 constexpr auto Instance = RED4ext::RawPtr<
     /* addr = */ FileSystem_Instance,
     /* type = */ RED4ext::CFileManager*>();
-
-constexpr auto Close = RED4ext::RawFunc<
-    /* addr = */ FileSystem_Close,
-    /* type = */ void (*)(RED4ext::IFile* aHandle)>();
-}
+} // namespace Raw::FileSystem
