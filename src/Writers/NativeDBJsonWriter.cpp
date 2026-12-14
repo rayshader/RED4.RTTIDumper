@@ -95,7 +95,7 @@ NativeDBJsonWriter::NativeDBJsonWriter(const std::filesystem::path& aRootDir)
     m_primitives["Variant"] = Variant;
 }
 
-void NativeDBJsonWriter::CollectScripts(const RED4ext::ScriptBundle& aBundle)
+void NativeDBJsonWriter::CollectScripts(const RED4ext::CScriptedDataEnvironment& aBundle)
 {
     m_scriptGlobals = aBundle.globals;
     m_scriptEnums = aBundle.enums;

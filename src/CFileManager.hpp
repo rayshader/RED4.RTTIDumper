@@ -6,9 +6,9 @@
 
 namespace RED4ext
 {
-struct FileHandle
+struct IFile
 {
-    ~FileHandle();
+    ~IFile();
 
     operator bool() const noexcept
     {
@@ -18,12 +18,12 @@ struct FileHandle
     uint64_t ptr; // 00
 };
 
-struct FileSystem
+struct CFileManager
 {
-    virtual ~FileSystem() = 0;                                  // 00
-    virtual FileHandle Open(CString aPath, uint8_t aFlags) = 0; // 08
+    virtual ~CFileManager() = 0;                                       // 00
+    virtual IFile CreateFileReader(CString aPath, uint8_t aFlags) = 0; // 08
 
-    static FileSystem* Get();
+    static CFileManager* Get();
 };
 }
 
@@ -34,9 +34,9 @@ constexpr uint32_t FileSystem_Close = 633872857;
 
 constexpr auto Instance = RED4ext::RawPtr<
     /* addr = */ FileSystem_Instance,
-    /* type = */ RED4ext::FileSystem*>();
+    /* type = */ RED4ext::CFileManager*>();
 
 constexpr auto Close = RED4ext::RawFunc<
     /* addr = */ FileSystem_Close,
-    /* type = */ void (*)(RED4ext::FileHandle* aHandle)>();
+    /* type = */ void (*)(RED4ext::IFile* aHandle)>();
 }

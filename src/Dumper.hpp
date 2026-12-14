@@ -2,7 +2,7 @@
 
 #include "Types.hpp"
 #include "Writers/IWriter.hpp"
-#include "ScriptBundle.hpp"
+#include "CScriptedDataEnvironment.hpp"
 
 class Dumper
 {
@@ -28,7 +28,7 @@ private:
     const RED4ext::v1::Sdk* m_sdk;
 
     Global m_global;
-    RED4ext::ScriptBundle m_bundle;
+    RED4ext::CScriptedDataEnvironment m_bundle;
 
     std::map<std::string, std::shared_ptr<BaseType>> m_types;
     RED4ext::DynArray<RED4ext::ScriptDefinition*> m_definitions;

@@ -7,8 +7,8 @@ class TextWriter : public IWriter
 public:
     TextWriter(const std::filesystem::path& aRootDir);
     ~TextWriter() = default;
-    
-    void CollectScripts(const RED4ext::ScriptBundle& aBundle)
+
+    void CollectScripts(const RED4ext::CScriptedDataEnvironment& aBundle)
     {
     }
 

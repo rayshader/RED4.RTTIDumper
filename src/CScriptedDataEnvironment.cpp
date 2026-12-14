@@ -1,33 +1,33 @@
 #include <stdafx.hpp>
-#include "ScriptBundle.hpp"
-#include "FileSystem.hpp"
+#include "CScriptedDataEnvironment.hpp"
+#include "CFileManager.hpp"
 
-constexpr uint32_t ScriptBundle_ctor = 3991604425;
-constexpr uint32_t ScriptBundle_dtor = 3993832650;
-constexpr uint32_t ScriptBundle_Read = 3761639893;
-constexpr uint32_t ScriptBundle_Validate = 3482458695;
+constexpr uint32_t CScriptedDataEnvironment_ctor = 3991604425;
+constexpr uint32_t CScriptedDataEnvironment_dtor = 3993832650;
+constexpr uint32_t CScriptedDataEnvironment_Load = 3761639893;
+constexpr uint32_t CScriptedDataEnvironment_Validate = 3482458695;
 
-RED4ext::ScriptBundle::ScriptBundle()
+RED4ext::CScriptedDataEnvironment::CScriptedDataEnvironment()
 {
-    using func_t = void (*)(ScriptBundle*);
-    static UniversalRelocFunc<func_t> func(ScriptBundle_ctor);
+    using func_t = void (*)(CScriptedDataEnvironment*);
+    static UniversalRelocFunc<func_t> func(CScriptedDataEnvironment_ctor);
     func(this);
 }
 
-RED4ext::ScriptBundle::~ScriptBundle()
+RED4ext::CScriptedDataEnvironment::~CScriptedDataEnvironment()
 {
-    using func_t = void (*)(ScriptBundle*);
-    static UniversalRelocFunc<func_t> func(ScriptBundle_dtor);
+    using func_t = void (*)(CScriptedDataEnvironment*);
+    static UniversalRelocFunc<func_t> func(CScriptedDataEnvironment_dtor);
     func(this);
 }
 
-bool RED4ext::ScriptBundle::Read(const CString& aPath)
+bool RED4ext::CScriptedDataEnvironment::Load(const CString& aPath)
 {
-    auto file = FileSystem::Get()->Open(aPath, 1);
+    auto file = CFileManager::Get()->CreateFileReader(aPath, 1);
     if (file)
     {
-        using func_t = bool (*)(ScriptBundle*, uint64_t);
-        static UniversalRelocFunc<func_t> func(ScriptBundle_Read);
+        using func_t = bool (*)(CScriptedDataEnvironment*, uint64_t);
+        static UniversalRelocFunc<func_t> func(CScriptedDataEnvironment_Load);
         return func(this, file.ptr);
     }
     else
@@ -36,7 +36,7 @@ bool RED4ext::ScriptBundle::Read(const CString& aPath)
     }
 }
 
-RED4ext::DynArray<RED4ext::ScriptDefinition*> RED4ext::ScriptBundle::Collect(bool aDeep) const
+RED4ext::DynArray<RED4ext::ScriptDefinition*> RED4ext::CScriptedDataEnvironment::Collect(bool aDeep) const
 {
     DynArray<ScriptDefinition*> definitions;
 

@@ -8,7 +8,7 @@ public:
     JsonWriter(const std::filesystem::path& aRootDir, bool aPrettyDump = false);
     ~JsonWriter() = default;
 
-    void CollectScripts(const RED4ext::ScriptBundle& aBundle)
+    void CollectScripts(const RED4ext::CScriptedDataEnvironment& aBundle)
     {
     }
 

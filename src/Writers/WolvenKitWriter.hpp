@@ -8,7 +8,7 @@ public:
     WolvenKitWriter(const std::filesystem::path& aRootDir);
     ~WolvenKitWriter() = default;
 
-    void CollectScripts(const RED4ext::ScriptBundle& aBundle)
+    void CollectScripts(const RED4ext::CScriptedDataEnvironment& aBundle)
     {
     }
 

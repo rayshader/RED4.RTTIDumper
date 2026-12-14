@@ -1,7 +1,7 @@
 #pragma once
 
 #include "IWriter.hpp"
-#include "ScriptBundle.hpp"
+#include "CScriptedDataEnvironment.hpp"
 
 class NativeDBJsonWriter : public IWriter
 {
@@ -93,7 +93,7 @@ public:
     NativeDBJsonWriter(const std::filesystem::path& aRootDir);
     ~NativeDBJsonWriter() = default;
 
-    void CollectScripts(const RED4ext::ScriptBundle& aBundle);
+    void CollectScripts(const RED4ext::CScriptedDataEnvironment& aBundle);
 
     void Write(Global& aGlobal);
     void Write(std::shared_ptr<Class> aClass);

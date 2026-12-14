@@ -205,16 +205,16 @@ void Dumper::CollectScripts()
     // NOTE: should change to some
     // "C:\\Program Files (x86)\\Steam\\steamapps\\common\\Cyberpunk 2077\\r6\\cache\\final.redscripts"
     auto gamePath = std::filesystem::current_path().parent_path().parent_path() / "r6" / "cache" / "final.redscripts";
-    auto isRead = m_bundle.Read(gamePath.string());
+    auto isRead = m_bundle.Load(gamePath.string());
 
-    m_sdk->logger->InfoF(m_handle, "Reading ScriptBundle in \"%s\"...", gamePath.string().c_str());
+    m_sdk->logger->InfoF(m_handle, "Reading CScriptedDataEnvironment in \"%s\"...", gamePath.string().c_str());
     if (!isRead)
     {
-        m_sdk->logger->Error(m_handle, "Failed to read ScriptBundle.");
+        m_sdk->logger->Error(m_handle, "Failed to read CScriptedDataEnvironment.");
         return;
     }
     m_definitions = m_bundle.Collect();
-    m_sdk->logger->InfoF(m_handle, "Found %d definitions with ScriptBundle:", m_definitions.Size());
+    m_sdk->logger->InfoF(m_handle, "Found %d definitions with CScriptedDataEnvironment:", m_definitions.Size());
     m_sdk->logger->InfoF(m_handle, "- %d globals", m_bundle.globals.Size());
     m_sdk->logger->InfoF(m_handle, "- %d enums", m_bundle.enums.Size());
     m_sdk->logger->InfoF(m_handle, "- %d bitfields", m_bundle.bitfields.Size());

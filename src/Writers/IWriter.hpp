@@ -1,14 +1,14 @@
 #pragma once
 
 #include "Types.hpp"
-#include "ScriptBundle.hpp"
+#include "CScriptedDataEnvironment.hpp"
 
 class IWriter
 {
 public:
     virtual ~IWriter() = default;
 
-    virtual void CollectScripts(const RED4ext::ScriptBundle& aBundle) = 0;
+    virtual void CollectScripts(const RED4ext::CScriptedDataEnvironment& aBundle) = 0;
 
     virtual void Write(Global& aGlobal) = 0;
     virtual void Write(std::shared_ptr<Class> aClass) = 0;
